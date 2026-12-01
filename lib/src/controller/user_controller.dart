@@ -9,7 +9,7 @@ class UserController extends GetxController {
 
   RxList<UserModel> userList = <UserModel>[].obs;
 
-  RxBool isLoading = false.obs;
+  RxBool isLoading = true.obs;
 
   RxString errorMassenge = ''.obs;
 
@@ -21,17 +21,17 @@ class UserController extends GetxController {
   }
 
   Future<void> fatchUser() async {
-    try{
-isLoading.value = true;
-errorMassenge.value = '';
+    try {
+      isLoading.value = false;
+      errorMassenge.value = '';
 
-final res = await apiService.getUser();
+      final res = await apiService.getUser();
 
-userList.value = res;
-//userList.value = res.map((json)=> UserModel.fromJson(json)).toList();
-
-
-
-    }catch(e){errorMassenge.value = e.toString();}
+      userList.value = res;
+      //userList.value = res.map((json)=> UserModel.fromJson()).toList();
+    } catch (e) {
+      errorMassenge.value = e.toString();
+      isLoading.value = false;
+    }
   }
 }
