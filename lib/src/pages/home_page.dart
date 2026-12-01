@@ -23,46 +23,44 @@ class HomePage extends StatelessWidget {
           );
         }
 
-        return RefreshIndicator(
-          onRefresh: userController.fatchUser,
-          child: ListView.builder(
-            itemCount: userController.userList.length,
-            shrinkWrap: true,
+        return ListView.builder(
+          itemCount: userController.userList.length,
+          shrinkWrap: true,
 
-            itemBuilder: (c, i) {
-              final post = userController.userList[i];
-              return Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 10),
-                child: Card(
-                  color: Colors.green[50],
-                  child: ListTile(
-                    isThreeLine: true,
-                    leading: CircleAvatar(
-                      backgroundColor: Color(0xff063B06),
-                      child: Text(
-                        post.id as String,
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                    ),
-                    title: Text(
-                      post.address as String,
+          itemBuilder: (c, i) {
+            final post = userController.userList[i];
+            return Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 10),
+              child: Card(
+                color: Colors.green[50],
+                child: ListTile(
+                  isThreeLine: true,
+                  leading: CircleAvatar(
+                    backgroundColor: Color(0xff063B06),
+                    child: Text(
+                      post.id.toString(),
                       style: TextStyle(
-                        fontSize: 18,
-                        fontWeight: FontWeight.w600,
+                        color: Colors.white,
+                        fontWeight: FontWeight.w700,
                       ),
-                    ),
-                    subtitle: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [Text("data"), Text("data"), Text("data")],
                     ),
                   ),
+                  title: Text(
+                    post.address.toString(),
+                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+                  ),
+                  subtitle: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(post.company.toString()),
+                      Text(post.bank.toString()),
+                      Text(post.crypto.toString()),
+                    ],
+                  ),
                 ),
-              );
-            },
-          ),
+              ),
+            );
+          },
         );
       }),
     );
