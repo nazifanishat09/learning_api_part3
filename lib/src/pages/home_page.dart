@@ -38,7 +38,7 @@ class HomePage extends StatelessWidget {
                   leading: CircleAvatar(
                     backgroundColor: Color(0xff063B06),
                     child: Text(
-                      post.id.toString(),
+                      '${post.id}',
                       style: TextStyle(
                         color: Colors.white,
                         fontWeight: FontWeight.w700,
@@ -46,15 +46,18 @@ class HomePage extends StatelessWidget {
                     ),
                   ),
                   title: Text(
-                    post.address.toString(),
+                    '${post.firstName ?? ''} ${post.lastName ?? ''}',
                     style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
                   ),
                   subtitle: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(post.company.toString()),
-                      Text(post.bank.toString()),
-                      Text(post.crypto.toString()),
+
+                      Text('Address: ${post.address?.address ?? 'N/A'}'),
+                      Text('Company: ${post.company?.name ?? 'N/A'}'),
+                      Text('Department: ${post.company?.department ?? 'N/A'}'),
+                      Text('Bank: ${post.bank?.cardType ?? 'N/A'}'),
+                      Text('Crypto: ${post.crypto?.coin ?? 'N/A'}'),
                     ],
                   ),
                 ),
